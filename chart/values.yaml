@@ -1,0 +1,32 @@
+# 默认配置，可用 --set 或自定义 values 文件覆盖
+
+imagePullPolicy: IfNotPresent
+
+mysql:
+  image: mysql:8.0
+  database: todo
+  user: todo
+  password: todo123
+  rootPassword: rootpass123
+  storage: 1Gi
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+backend:
+  image: backend:latest
+  replicas: 2
+  port: 5000
+
+frontend:
+  image: frontend:latest
+  replicas: 1
+
+ingress:
+  enabled: true
+  className: nginx
+  host: todo.local

@@ -1,0 +1,6 @@
+apiVersion: v2
+name: todo-app
+description: 前端 + 后端 + MySQL 三层微服务 Demo，用于学习 Kubernetes 与 Helm
+type: application
+version: 0.1.0
+appVersion: "1.0"

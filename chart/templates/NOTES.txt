@@ -1,0 +1,20 @@
+感谢安装 {{ .Chart.Name }}！
+
+应用已部署到命名空间 {{ .Release.Namespace }}。
+
+查看运行状态：
+  kubectl -n {{ .Release.Namespace }} get pods
+
+{{- if .Values.ingress.enabled }}
+通过 Ingress 访问（需先安装 Ingress Controller）：
+  http://{{ .Values.ingress.host }}
+{{- else }}
+直接转发后端调试：
+  kubectl -n {{ .Release.Namespace }} port-forward svc/backend 8080:80
+  curl http://127.0.0.1:8080/api/todos
+{{- end }}
+
+升级：
+  helm upgrade {{ .Release.Name }} .
+卸载：
+  helm uninstall {{ .Release.Name }}
